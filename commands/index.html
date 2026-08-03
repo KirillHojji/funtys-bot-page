@@ -314,7 +314,7 @@
 
         h2,
         h3 {
-            scroll-margin-top: 24px;
+            scroll-margin-top: 88px;
         }
 
         .new-badge {
@@ -359,9 +359,109 @@
             gap: 8px;
             margin-bottom: 12px;
         }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+            box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .header-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-title);
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .header-logo svg {
+            width: 30px;
+            height: 30px;
+            color: var(--accent-color);
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: auto;
+        }
+
+        .header-link {
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.15s ease, background 0.15s ease;
+        }
+
+        .header-link:hover {
+            color: var(--text-title);
+            background: rgba(148, 163, 184, 0.14);
+        }
+
+        .header-link.active {
+            color: var(--accent-color);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .site-header {
+                background: rgba(15, 27, 45, 0.5);
+                border-bottom: 1px solid rgba(36, 53, 77, 0.7);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            }
+
+            .header-link:hover {
+                background: rgba(148, 163, 184, 0.12);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-inner { padding: 0 14px; }
+            .header-link { padding: 8px 10px; font-size: 0.85rem; }
+        }
     </style>
 </head>
 <body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="header-logo" href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 0 0-7.07 17.07L3 22l3.34-1.34A10 10 0 1 0 12 2z"></path>
+                <path d="M8.5 13.5a3.5 3.5 0 0 0 7 0"></path>
+                <circle cx="9" cy="10" r="0.4" fill="currentColor"></circle>
+                <circle cx="15" cy="10" r="0.4" fill="currentColor"></circle>
+            </svg>
+            <span>Funtys</span>
+        </a>
+        <nav class="header-nav">
+            <a class="header-link" href="/">Главная</a>
+            <a class="header-link active" href="/commands">Команды</a>
+        </nav>
+    </div>
+</header>
 <div class="markdown-body">
     <!-- Поиск -->
     <div class="search-section">
