@@ -1,0 +1,838 @@
+<!-- Индекс страницы команд бота -->
+<!-- Написано командой Fulias Team специально для нашего бота -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Команды бота Funtys</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Базовые переменные для светлой темы */
+        :root {
+            --bg-page: #f6f8fb;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --text-title: #0f172a;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --code-bg: #f1f5f9;
+            --code-color: #1d4ed8;
+            --search-bg: #f8fafc;
+            --blockquote-bg: #f8fafc;
+            --blockquote-border: #cbd5e1;
+            --highlight-bg: #fef08a;
+            --badge-bg: #ef4444;
+            --badge-text: #ffffff;
+            --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Автоматическая темная тема на основе системных настроек */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-page: #07111f;
+                --bg-card: #0f1b2d;
+                --text-main: #d8e2ef;
+                --text-muted: #97a6ba;
+                --text-title: #f8fafc;
+                --border-color: #24354d;
+                --accent-color: #7dd3fc;
+                --accent-hover: #bae6fd;
+                --code-bg: #111f34;
+                --code-color: #93c5fd;
+                --search-bg: #0b1626;
+                --blockquote-bg: #0b1626;
+                --blockquote-border: #38516f;
+                --highlight-bg: #92400e;
+                --badge-bg: #fb7185;
+                --badge-text: #450a0a;
+                --shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+            }
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at top, rgba(96, 165, 250, 0.13), transparent 34%), var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 48px 16px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .markdown-body {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .markdown-body h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin: 0 0 32px;
+            color: var(--text-title);
+        }
+
+        .markdown-body h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 40px 0 20px;
+            color: var(--text-title);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .markdown-body h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 24px 0 12px;
+            color: var(--text-muted);
+        }
+
+        .markdown-body p {
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .markdown-body ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 24px;
+        }
+
+        .markdown-body li {
+            position: relative;
+            margin-bottom: 10px;
+            padding-left: 18px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .markdown-body li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .markdown-body code {
+            display: inline-block;
+            max-width: 100%;
+            margin: 1px 2px;
+            font-family: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+            font-size: 0.85em;
+            background: var(--code-bg);
+            padding: 0.2em 0.5em;
+            border-radius: 6px;
+            color: var(--code-color);
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            overflow-wrap: anywhere;
+            vertical-align: baseline;
+        }
+
+        .markdown-body hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 32px 0;
+        }
+
+        .markdown-body blockquote {
+            padding: 12px 16px;
+            color: var(--text-main);
+            background: var(--blockquote-bg);
+            border-left: 4px solid var(--blockquote-border);
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .markdown-body strong {
+            font-weight: 600;
+            color: var(--text-title);
+        }
+
+        /* Инлайновые ссылки на бота/поддержку в тексте */
+        .bot-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .bot-link:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .search-section {
+            margin-bottom: 24px;
+            background: var(--search-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px 42px;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-card);
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+            color: var(--text-title);
+        }
+
+        #searchInput:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18);
+        }
+
+        .clear-search-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, background 0.2s;
+            color: var(--text-muted);
+        }
+
+        .clear-search-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .clear-search-btn:hover {
+            color: var(--text-title);
+            background: var(--code-bg);
+        }
+
+        .search-stats {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .toc-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .toc-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 14px;
+            color: var(--text-muted);
+        }
+
+        .toc-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 8px 16px;
+        }
+
+        .toc-link {
+            font-size: 13px;
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 2px 0;
+            display: inline-block;
+            transition: color 0.15s ease;
+        }
+
+        .toc-link:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .commands-list.hidden,
+        .command-section-title.hidden {
+            display: none;
+        }
+
+        .command-highlight {
+            background-color: var(--highlight-bg);
+            border-radius: 4px;
+            padding: 0 2px;
+            color: var(--text-title);
+        }
+
+        h2,
+        h3 {
+            scroll-margin-top: 24px;
+        }
+
+        .new-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 6px;
+            margin-left: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .footer {
+            margin-top: 64px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="markdown-body">
+    <!-- Поиск -->
+    <div class="search-section">
+        <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Поиск по командам...">
+            <button id="clearSearchBtn" class="clear-search-btn" aria-label="Очистить поиск" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="search-stats">
+            <span id="searchCount">Все команды</span>
+        </div>
+    </div>
+
+    <!-- Меню навигации -->
+    <div class="toc-section">
+        <div class="toc-title">Быстрая навигация</div>
+        <div class="toc-list" id="tocList"></div>
+    </div>
+
+    <h2>О боте</h2>
+    <p><a href="https://t.me/funtys_moderator_bot" target="_blank" class="bot-link">Funtys</a> — AI-помощник для общения, модерации и управления чатами в Telegram.</p>
+    
+    <h1>Команды бота Funtys</h1>
+
+    <!-- 1. ОСНОВНЫЕ КОМАНДЫ -->
+    <h2>Основные команды</h2>
+    
+    <h3 class="command-section-title">Базовые команды и навигация</h3>
+    <ul class="commands-list">
+        <li><code>/start</code> — Запуск бота и основное меню</li>
+        <li><code>/help</code> — Показать все доступные команды и информацию о боте</li>
+        <li><code>бот</code> — Проверить статус работы бота и ИИ</li>
+        <li><code>/newchat</code> — Очистить историю чата (в ЛС)</li>
+        <li><code>/terms</code> — Условия использования</li>
+    </ul>
+
+    <h3 class="command-section-title">Капча и квиз в ЛС</h3>
+    <ul class="commands-list">
+        <li><code>/captcha ответ</code> — Отправить ответ на капчу или квиз в ЛС боту <span class="new-badge">NEW</span></li>
+        <li><code>ответ</code> — Отправить ответ на капчу или квиз обычным текстом в ЛС <span class="new-badge">NEW</span></li>
+    </ul>
+
+    <h3 class="command-section-title">Донаты и Поддержка</h3>
+    <ul class="commands-list">
+        <li><code>/support</code> — Связаться с поддержкой</li>
+        <li><code>/paysupport</code> — Связаться с поддержкой по платежам</li>
+        <li><code>/donate</code> — Поддержать бота (звёзды)</li>
+        <li><code>/buy</code> — Меню для донатов и ввода промокода</li>
+        <li><code>/code</code> — Ввести промокод</li>
+        <li><code>/stop</code> — Выйти из режима поддержки (в ЛС)</li>
+    </ul>
+
+    <h3 class="command-section-title">Настройка стилей ИИ</h3>
+    <ul class="commands-list">
+        <li><code>+хам</code> / <code>-хам</code> — Переключить стиль ИИ (троллинг/обычный) <span class="new-badge">NEW</span></li>
+        <li><code>/стиль</code> — Показать или изменить стиль ИИ <span class="new-badge">NEW</span></li>
+    </ul>
+
+    <!-- 2. ИНФОРМАЦИЯ И УТИЛИТЫ -->
+    <h2>Информация и утилиты</h2>
+    
+    <h3 class="command-section-title">Утилиты для чата</h3>
+    <ul class="commands-list">
+        <li><code>/info</code> — Информация о текущем чате (группе)</li>
+        <li><code>/pin</code> — Закрепить сообщение (ответом)</li>
+        <li><code>/unpin</code> — Открепить последнее сообщение</li>
+        <li><code>/autopinrules</code> / <code>автопинправил</code> — Автоматически закреплять правила группы при новом закреплении <span class="new-badge">NEW</span></li>
+        <li><code>/poll</code> — Создать опрос с вариантами</li>
+        <li><code>/participants</code> — Список записанных участников группы</li>
+    </ul>
+
+    <h3 class="command-section-title">Полезные инструменты</h3>
+    <ul class="commands-list">
+        <li><code>/translate язык текст</code> — Перевести текст на указанный язык</li>
+        <li><code>/weather город</code> — Погода в городе с прогнозом</li>
+        <li><code>/time город</code> — Точное время в указанном городе</li>
+        <li><code>/remind время текст</code> / <code>напомни</code> / <code>напомнить</code> — Установить напоминание. Время через пробел: <code>30м</code>, <code>3 минуты</code>, <code>2ч</code>, <code>1 день</code>, <code>60</code></li>
+        <li><code>/reminds</code> / <code>мои напоминания</code> / <code>напоминания</code> — Список ваших напоминаний</li>
+        <li><code>/unremind ID</code> / <code>удалить напоминание ID</code> / <code>снять напоминание ID</code> — Удалить напоминание по ID (ID из /reminds)</li>
+    </ul>
+
+    <!-- 3. СТАТИСТИКА И ПРОФИЛЬ -->
+    <h2>Статистика и профиль</h2>
+    
+    <h3 class="command-section-title">Личный профиль и кастомизация</h3>
+    <ul class="commands-list">
+        <li><code>/stats</code> — Показать вашу личную статистику</li>
+        <li><code>/name текст</code> — Установить отображаемое имя в группе</li>
+        <li><code>/bio текст</code> — Установить описание профиля в группе</li>
+        <li><code>/delname</code> — Удалить отображаемое имя</li>
+        <li><code>/delbio</code> — Удалить описание профиля</li>
+        <li><code>/пол</code> — Текущий пол и подсказка по настройке</li>
+        <li><code>/настройка уведомления</code> — Включить тихие упоминания</li>
+    </ul>
+
+    <h3 class="command-section-title">Социальные показатели</h3>
+    <ul class="commands-list">
+        <li><code>ты кто</code> — Статистика пользователя, на чье сообщение дан ответ</li>
+        <li><code>/richest</code> / <code>богачи</code> — Топ богачей (глобальный или в группе)</li>
+        <li><code>/mostactive</code> / <code>самыеактивные</code> — Топ активных пользователей по сообщениям</li>
+        <li><code>/likes</code> — Статистика лайков/дизлайков пользователя</li>
+        <li><code>/адекватность</code> — Показать свою адекватность</li>
+        <li><code>/топадекватность</code> — Топ пользователей по адекватности</li>
+        <li><code>/achievements</code> — Список своих достижений</li>
+        <li><code>/level</code> — Подробно показать ваш уровень</li>
+        <li><code>/leaders</code> — Топ пользователей по уровню в группе</li>
+    </ul>
+
+    <!-- 4. МОДЕРАЦИЯ ГРУППЫ -->
+    <h2>Модерация группы (для админов)</h2>
+    
+    <h3 class="command-section-title">Наказания и ограничения</h3>
+    <ul class="commands-list">
+        <li><code>/ban @username</code> — Забанить пользователя в группе</li>
+        <li><code>/kick @username</code> — Кикнуть пользователя</li>
+        <li><code>/unban @username</code> — Разбанить пользователя</li>
+        <li><code>/mute @username</code> — Замутить пользователя на время</li>
+        <li><code>/unmute @username</code> — Снять мут с пользователя</li>
+        <li><code>/warn @username</code> — Выдать предупреждение</li>
+        <li><code>/unwarn @username</code> — Снять предупреждение</li>
+        <li><code>/mywarns</code> — Количество своих предупреждений</li>
+        <li><code>/rights</code> — Узнать свои права и доступные команды</li>
+    </ul>
+
+    <h3 class="command-section-title">Списки нарушений и чистка</h3>
+    <ul class="commands-list">
+        <li><code>/bans</code> — Список активных банов в группе</li>
+        <li><code>/mutes</code> — Список активных мутов в группе</li>
+        <li><code>/warns</code> — Список всех предупреждений в группе</li>
+        <li><code>/del [N]</code> — Удалить последние сообщения чата</li>
+    </ul>
+
+    <h3 class="command-section-title">Настройки правил и приветствия</h3>
+    <ul class="commands-list">
+        <li><code>/addrules</code> — Установить правила для группы</li>
+        <li><code>/rules</code> — Показать текущие правила группы</li>
+        <li><code>/deleterules</code> — Удалить правила группы</li>
+        <li><code>/welcome текст</code> — Установить текст приветствия</li>
+        <li><code>/welcome reset</code> — Сбросить текст приветствия</li>
+    </ul>
+
+    <h3 class="command-section-title">Управление доступом чата</h3>
+    <ul class="commands-list">
+        <li><code>/lock</code> — Заблокировать отправку сообщений для всех</li>
+        <li><code>/unlock</code> — Разблокировать чат</li>
+        <li><code>-ссылки</code> / <code>+ссылки</code> — Переключить блокировку ссылок</li>
+    </ul>
+
+    <h3 class="command-section-title">Включение/Выключение модулей</h3>
+    <ul class="commands-list">
+        <li><code>+aiмодер</code> / <code>-aiмодер</code> — Переключить ИИ-модерацию</li>
+        <li><code>статусaiмодер</code> — Узнать статус ИИ-модерации</li>
+        <li><code>-рп</code> / <code>+рп</code> — Переключить обычные RP команды</li>
+        <li><code>-жрп</code> / <code>+жрп</code> — Переключить жесткие RP команды (18+)</li>
+        <li><code>статусрп</code> — Показать статус RP модулей</li>
+        <li><code>/автоответ</code> — Показать текущий шанс авто-ответа бота в группе <span class="new-badge">NEW</span></li>
+        <li><code>/автоответ %</code> — Установить шанс авто-ответа (0 = выкл, 1–100 = процент) <span class="new-badge">NEW</span></li>
+        <li><code>+ошибки</code> / <code>-ошибки</code> — Отображение ошибок ИИ в группе <span class="new-badge">NEW</span></li>
+    </ul>
+
+    <h3 class="command-section-title">Заявки и инвайты</h3>
+    <ul class="commands-list">
+        <li><code>/принять</code> — Принять заявки на вступление</li>
+        <li><code>/заявки</code> — Список ожидающих заявок</li>
+        <li><code>/отклонить</code> — Отклонить заявки на вступление</li>
+        <li><code>/пригласить @username</code> — Отправить приглашение пользователю в ЛС</li>
+        <li><code>/вернуть @username</code> — Разбанить и отправить инвайт</li>
+        <li><code>/guardian</code> — Показать настройки заявок, капчи, квиза и автоодобрения <span class="new-badge">NEW</span></li>
+        <li><code>/guardian captcha on</code> / <code>/guardian captcha off</code> — Включить или выключить капчу при заявке на вход <span class="new-badge">NEW</span></li>
+        <li><code>/guardian captcha время 5</code> — Установить время на прохождение капчи в минутах <span class="new-badge">NEW</span></li>
+        <li><code>/guardian квиз on</code> / <code>/guardian квиз off</code> — Включить или выключить квиз при заявке на вход <span class="new-badge">NEW</span></li>
+        <li><code>/guardian автоодобрение on</code> / <code>/guardian автоодобрение off</code> — Включить или выключить автоматическое одобрение заявок <span class="new-badge">NEW</span></li>
+        <li><code>/guardian автоотклонение_ботов on</code> / <code>/guardian автоотклонение_ботов off</code> — Включить или выключить автоматическое отклонение ботов <span class="new-badge">NEW</span></li>
+        <li><code>/добавитьвопрос Вопрос | Ответ1 | Ответ2 | Ответ3</code> — Добавить вопрос для квиза, первый ответ считается правильным <span class="new-badge">NEW</span></li>
+        <li><code>/вопросы</code> — Показать список вопросов для квиза <span class="new-badge">NEW</span></li>
+    </ul>
+
+    <h3 class="command-section-title">Административное управление</h3>
+    <ul class="commands-list">
+        <li><code>Свести пару</code> — Принудительно создать брак в чате</li>
+        <li><code>Развести пару</code> — Удалить брак между пользователями</li>
+        <li><code>наградить @username</code> — Выдать кастомное достижение</li>
+        <li><code>удалить достижение</code> — Забрать достижение у пользователя</li>
+        <li><code>/расформировать</code> — Полное расформирование чата (только владелец)</li>
+    </ul>
+
+    <!-- 5. СОЦИАЛЬНЫЕ ВЗАИМОДЕЙСТВИЯ -->
+    <h2>Социальные взаимодействия (RP)</h2>
+    <p><em>(В группах могут быть отключены через настройки приватности)</em></p>
+    
+    <h3 class="command-section-title">Дружелюбные РП</h3>
+    <ul class="commands-list">
+        <li><code>обнять [цель]</code> — Обнять выбранного пользователя</li>
+        <li><code>поцеловать [цель]</code> — Поцеловать цель</li>
+        <li><code>погладить [цель]</code> — Погладить по голове</li>
+        <li><code>взять за руку [цель]</code> — Взять за руку</li>
+        <li><code>пожать руку [цель]</code> — Пожать руку при встрече</li>
+        <li><code>извиниться [цель]</code> — Принести свои извинения</li>
+        <li><code>/compliment</code> — Сделать приятный комплимент</li>
+    </ul>
+
+    <h3 class="command-section-title">Агрессивные и шуточные РП</h3>
+    <ul class="commands-list">
+        <li><code>плюнуть [цель]</code> — Плюнуть в пользователя</li>
+        <li><code>ущипнуть [цель]</code> — Слегка ущипнуть</li>
+        <li><code>толкнуть [цель]</code> — Толкнуть цель</li>
+    </ul>
+
+    <h3 class="command-section-title">Оценки и продолжение рода</h3>
+    <ul class="commands-list">
+        <li><code>+</code> — Поставить лайк (ответом на сообщение)</li>
+        <li><code>-</code> — Поставить дизлайк (ответом на сообщение)</li>
+        <li><code>сделать детей</code> — Попытаться завести ребёнка <span class="new-badge">NEW</span></li>
+    </ul>
+    <blockquote>
+        <p>Жёсткие РП-команды были убраны из этого списка из соображений безопасности.</p>
+    </blockquote>
+
+    <!-- 6. ЭКОНОМИКА И СЕМЬЯ -->
+    <h2>Экономика и семья</h2>
+    
+    <h3 class="command-section-title">Финансы и работа</h3>
+    <ul class="commands-list">
+        <li><code>/balance</code> — Проверить текущий баланс монет</li>
+        <li><code>/daily</code> — Получить ежедневный бонус</li>
+        <li><code>/transfer @username</code> — Перевести монеты другому игроку</li>
+        <li><code>работать</code> — Заработать деньги в мини-игре</li>
+    </ul>
+
+    <h3 class="command-section-title">Бракосочетание</h3>
+    <ul class="commands-list">
+        <li><code>/propose @username</code> — Сделать предложение руки и сердца</li>
+        <li><code>/divorce</code> — Подать на развод и расторгнуть брак</li>
+        <li><code>/family</code> — Информация о вашем текущем браке</li>
+        <li><code>/браки</code> — Список всех официальных браков группы</li>
+    </ul>
+
+    <h3 class="command-section-title">Дети и уход за ними</h3>
+    <ul class="commands-list">
+        <li><code>мои дети</code> — Список ваших детей в этом чате</li>
+        <li><code>дети</code> — Глобальный список всех детей группы</li>
+        <li><code>сдать в детдом</code> — Отказаться от ребенка в обмен на монеты</li>
+        <li><code>детский магазин</code> — Купить вещи для прокачки уровня ребёнка</li>
+        <li><code>купить ребенку</code> — Приобрести вещь по ID из списка детей</li>
+    </ul>
+
+    <!-- 7. ИГРЫ И АВТОМОБИЛИ -->
+    <h2>Игры и развлечения</h2>
+    
+    <h3 class="command-section-title">Азартные игры</h3>
+    <ul class="commands-list">
+        <li><code>/casino сумма</code> — Ставка в классическом казино</li>
+        <li><code>/roulette сумма</code> — Игра в рулетку (цвет или число)</li>
+        <li><code>/dice сумма</code> — Ставка на грань кубика (от 1 до 6)</li>
+        <li><code>/дуэль @username</code> — Вызвать оппонента на дуэль</li>
+        <li><code>/дуэлистата</code> — Посмотреть личную статистику дуэлей</li>
+    </ul>
+
+    <h3 class="command-section-title">Интерактивный Гараж (Авто)</h3>
+    <ul class="commands-list">
+        <li><code>/машины</code> / <code>cars</code> — Список вашего автопарка</li>
+        <li><code>/выбитьмашину</code> / <code>carpull</code> — Испытать удачу в ежедневном авто-дропе</li>
+        <li><code>/выбратьмашину_ID</code> / <code>selectcar_ID</code> — Установить основное авто</li>
+        <li><code>/улучшитьмашину</code> / <code>carupgrade</code> — Прокачать характеристики текущего авто</li>
+        <li><code>/коллекция</code> / <code>collection</code> — Прогресс и статистика автоколлекции</li>
+        <li><code>/автоклассы</code> / <code>carclasses</code> — Информация о существующих классах машин</li>
+        <li><code>/продатьмашину_ID</code> / <code>sellcar_ID</code> — Продать транспортное средство системе</li>
+        <li><code>/гонка [сумма]</code> / <code>race [сумма]</code> — Вызвать участника чата на заезд</li>
+    </ul>
+
+    <h3 class="command-section-title">Генераторы и предсказания</h3>
+    <ul class="commands-list">
+        <li><code>/ship</code> — Случайным образом свести пару в чате</li>
+        <li><code>/who фраза</code> — Рандомно выбрать «виновника» указанной фразы</li>
+        <li><code>Фунтис когда</code> — Сгенерировать дату для события</li>
+        <li><code>Фунтис шанс</code> — Рассчитать вероятность указанного события</li>
+        <li><code>/random</code> — Выдать случайный факт о случайном участнике</li>
+    </ul>
+
+    <h3 class="command-section-title">Игры со словами</h3>
+    <ul class="commands-list">
+        <li><code>/truth</code> / <code>/dare</code> — Игра «Правда или Действие»</li>
+        <li><code>/joke</code> — Бот расскажет случайную шутку</li>
+        <li><code>/fact</code> — Интересный научно-популярный факт</li>
+        <li><code>/quiz</code> — Запустить викторину по выбранной теме</li>
+        <li><code>/rps</code> — Сыграть в «Камень, Ножницы, Бумага»</li>
+    </ul>
+
+    <h3 class="command-section-title">Ежедневные ивенты</h3>
+    <ul class="commands-list">
+        <li><code>/event</code> — Посмотреть или активировать задачу дня</li>
+        <li><code>/event ответ</code> — Отправить решение ивента на проверку</li>
+    </ul>
+
+    <h3 class="command-section-title">Коллекционные карточки</h3>
+    <ul class="commands-list">
+        <li><code>/card дроп</code> — Получить бесплатную карту (раз в 6 часов)</li>
+        <li><code>/card коллекция</code> — Список имеющихся карт и повторов</li>
+        <li><code>/card обмен</code> — Предложить безопасный обмен картами</li>
+        <li><code>/card набор</code> — Посмотреть прогресс завершения сетов</li>
+        <li><code>/card продать</code> — Продать карту и выручить монеты</li>
+    </ul>
+
+    <h3 class="command-section-title">Измерение IQ</h3>
+    <ul class="commands-list">
+        <li><code>/iq</code> — Изменить свой текущий показатель IQ <span class="new-badge">NEW</span></li>
+        <li><code>/iqtop</code> — Рейтинг самых умных участников чата <span class="new-badge">NEW</span></li>
+        <li><code>/iqstats</code> — Подробный график вашего интеллекта <span class="new-badge">NEW</span></li>
+    </ul>
+
+    <!-- 8. СИСТЕМНЫЕ КАТЕГОРИИ -->
+    <h2>Кланы</h2>
+    <h3 class="command-section-title">Управление кланом</h3>
+    <ul class="commands-list">
+        <li><code>/clan создать</code> — Основать собственный клан в группе за монеты</li>
+        <li><code>/clan пригласить</code> — Выслать инвайт-код пользователю</li>
+        <li><code>/clan вступить</code> — Принять приглашение по коду</li>
+        <li><code>/clan удалить</code> — Полное расформирование (без возврата средств)</li>
+        <li><code>/clan топ</code> — Глобальный рейтинг кланов по активности</li>
+    </ul>
+
+    <h2>Доступные достижения</h2>
+    <h3 class="command-section-title">Игровые ачивки</h3>
+    <ul class="commands-list">
+        <li><code>Полный набор</code> — Сбор всех карточек определенного сета</li>
+        <li><code>Полная коллекция</code> — Сбор абсолютно всех карт в игре</li>
+        <li><code>Быстрый ум</code> / <code>Знаток</code> / <code>Легенда</code> — За победы в ежедневных ивентах</li>
+        <li><code>Молчун</code> — Дается за полное отсутствие сообщений в течение 7 дней</li>
+        <li><code>Миллионер</code> — Накопить на балансе более 1 000 000 монет</li>
+        <li><code>Сват</code> — Успешно сосватать и поженить 10 пар в чате</li>
+        <li><code>Бессмертный</code> — Одержать 5 чистых побед в дуэлях подряд</li>
+        <li><code>Коллекционер</code> — Собрать полный гараж автомобилей</li>
+    </ul>
+    
+    <h2>Inline-режим</h2>
+    <h3 class="command-section-title">Команды в любом чате</h3>
+    <ul class="commands-list">
+        <li><code>@funtys_moderator_bot текст</code> — Генерация ИИ-текста «на лету»</li>
+        <li><code>@funtys_moderator_bot рп</code> — Быстрый запуск RP-действия через инлайн</li>
+    </ul>
+
+    <br><hr><br>
+
+    <h2>Как добавить бота в чат</h2>
+    <ul class="commands-list">
+        <li>Нажмите на название чата вверху</li>
+        <li>Выберите пункт «Добавить участников»</li>
+        <li>Введите в поиске никнейм <a href="https://t.me/funtys_moderator_bot" target="_blank" class="bot-link">@funtys_moderator_bot</a></li>
+        <li>Выдайте боту права администратора для работы модерации</li>
+    </ul>
+
+    <div class="footer">
+        <div class="footer-line">
+            Канал: &nbsp;<a href="https://t.me/fulias_team" target="_blank">@fulias_team</a>
+        </div>
+        <div class="footer-line">
+            Тех. поддержка: &nbsp;<a href="https://t.me/funtys_moderator_bot?start=support" target="_blank" class="bot-link">/support</a>
+        </div>
+        <div class="footer-line">
+            Версия бота: &nbsp;<a href="https://t.me/funtys_moderator_bot" target="_blank" class="bot-link" style="font-weight: 700;">@funtys_moderator_bot</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const searchInput = document.getElementById('searchInput');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const searchCountSpan = document.getElementById('searchCount');
+        const allLists = document.querySelectorAll('.commands-list');
+        const tocContainer = document.getElementById('tocList');
+        
+        const subHeadings = Array.from(document.querySelectorAll('.markdown-body h3'));
+        
+        subHeadings.forEach((heading, idx) => {
+            if (!heading.id) {
+                heading.id = `section-${idx}`;
+            }
+            const link = document.createElement('a');
+            link.href = `#${heading.id}`;
+            link.className = 'toc-link';
+            link.textContent = heading.textContent.trim();
+            tocContainer.appendChild(link);
+        });
+        
+        function updateSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+            clearBtn.classList.toggle('visible', query !== '');
+            
+            if (query === '') {
+                allLists.forEach(list => {
+                    list.classList.remove('hidden');
+                    if (list.previousElementSibling && list.previousElementSibling.classList.contains('command-section-title')) {
+                        list.previousElementSibling.classList.remove('hidden');
+                    }
+                    
+                    const items = list.querySelectorAll('li');
+                    items.forEach(item => {
+                        item.style.display = '';
+                        const inner = item.innerHTML;
+                        if (inner.includes('command-highlight')) {
+                            item.innerHTML = inner.replace(/<span class="command-highlight">|<\/span>/g, '');
+                        }
+                    });
+                });
+                searchCountSpan.textContent = `Все команды`;
+                return;
+            }
+            
+            allLists.forEach(list => {
+                let hasVisibleInList = false;
+                const itemsInList = Array.from(list.querySelectorAll('li'));
+                
+                itemsInList.forEach(li => {
+                    const liText = li.textContent.toLowerCase();
+                    const matches = liText.includes(query);
+                    if (matches) {
+                        li.style.display = '';
+                        hasVisibleInList = true;
+                        visibleCount++;
+                        highlightText(li, query);
+                    } else {
+                        li.style.display = 'none';
+                    }
+                });
+                
+                const h3Title = list.previousElementSibling;
+                if (hasVisibleInList) {
+                    list.classList.remove('hidden');
+                    if (h3Title && h3Title.classList.contains('command-section-title')) {
+                        h3Title.classList.remove('hidden');
+                    }
+                } else {
+                    list.classList.add('hidden');
+                    if (h3Title && h3Title.classList.contains('command-section-title')) {
+                        h3Title.classList.add('hidden');
+                    }
+                }
+            });
+            
+            searchCountSpan.textContent = `Найдено: ${visibleCount}`;
+        }
+        
+        function highlightText(element, query) {
+            const originalHtml = element.innerHTML;
+            if (originalHtml.includes('command-highlight')) return;
+            element.innerHTML = originalHtml.replace(/<span class="command-highlight">([\s\S]*?)<\/span>/gi, '$1');
+            const innerHTML = element.innerHTML;
+            const index = innerHTML.toLowerCase().indexOf(query);
+            if (index >= 0) {
+                element.innerHTML = innerHTML.substring(0, index) +
+                    "<span class='command-highlight'>" + innerHTML.substring(index, index + query.length) + "</span>" +
+                    innerHTML.substring(index + query.length);
+            }
+        }
+        
+        searchInput.addEventListener('input', updateSearch);
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            updateSearch();
+            searchInput.focus();
+        });
+    })();
+</script>
+</body>
+</html>

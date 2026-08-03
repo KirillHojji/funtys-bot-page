@@ -1,0 +1,376 @@
+<!-- Приветственная страница бота -->
+<!-- Написано командой Fulias Team специально для нашего бота -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funtys — AI-помощник для чатов Telegram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #f6f8fb;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --text-title: #0f172a;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --code-bg: #f1f5f9;
+            --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-page: #07111f;
+                --bg-card: #0f1b2d;
+                --text-main: #d8e2ef;
+                --text-muted: #97a6ba;
+                --text-title: #f8fafc;
+                --border-color: #24354d;
+                --accent-color: #7dd3fc;
+                --accent-hover: #bae6fd;
+                --code-bg: #111f34;
+                --shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+            }
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at top, rgba(96, 165, 250, 0.13), transparent 34%), var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 64px 20px 48px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 48px 24px 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 84px;
+            height: 84px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+            margin-bottom: 24px;
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+        }
+
+        .logo svg {
+            width: 44px;
+            height: 44px;
+            color: #ffffff;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-title);
+            margin-bottom: 12px;
+        }
+
+        .hero .tagline {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-page);
+            color: var(--text-title);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .feature {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            transition: background 0.3s ease, transform 0.18s ease, box-shadow 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--code-bg);
+            color: var(--accent-color);
+            margin-bottom: 14px;
+        }
+
+        .feature-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .feature h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 6px;
+        }
+
+        .feature p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .add-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 40px;
+        }
+
+        .add-section h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 14px;
+        }
+
+        .add-section ol {
+            padding-left: 20px;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .add-section li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .add-section a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .add-section a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .footer-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            .page { padding: 32px 14px 40px; }
+            .hero { padding: 36px 18px 32px; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 0 0-7.07 17.07L3 22l3.34-1.34A10 10 0 1 0 12 2z"></path>
+                <path d="M8.5 13.5a3.5 3.5 0 0 0 7 0"></path>
+                <circle cx="9" cy="10" r="0.4" fill="currentColor"></circle>
+                <circle cx="15" cy="10" r="0.4" fill="currentColor"></circle>
+            </svg>
+        </div>
+        <h1>Funtys</h1>
+        <p class="tagline">AI-помощник для общения, модерации и управления чатами в Telegram</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="/commands">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+                Команды бота
+            </a>
+            <a class="btn btn-secondary" href="https://t.me/funtys_moderator_bot" target="_blank">Открыть в Telegram</a>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+            </div>
+            <h3>ИИ-модерация</h3>
+            <p>Автоматическая проверка сообщений по правилам группы, наказания и контроль порядка.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+            </div>
+            <h3>Живое общение</h3>
+            <p>Отвечает на сообщения, шутит, переводит и обрабатывает фото, видео и голосовые.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="20" x2="12" y2="10"></line>
+                    <line x1="18" y1="20" x2="18" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="16"></line>
+                </svg>
+            </div>
+            <h3>Статистика и экономика</h3>
+            <p>Уровни, достижения, баланс монет, топы активности и личный профиль каждого участника.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+            </div>
+            <h3>Игры и RP</h3>
+            <p>Казино, дуэли, гонки, карточки, кланы и ролевые взаимодействия — чат никогда не скучает.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3M3 9V6h18v3"></path>
+                    <path d="M5 12v8h14v-8"></path>
+                </svg>
+            </div>
+            <h3>Семья и дети</h3>
+            <p>Браки, дети, прокачка и магазин — полноценная социальная жизнь внутри чата.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+            </div>
+            <h3>Inline-режим</h3>
+            <p>Генерация текста и быстрые действия прямо из любого чата через @funtys_moderator_bot.</p>
+        </div>
+    </div>
+
+    <div class="add-section">
+        <h2>Как добавить бота в чат</h2>
+        <ol>
+            <li>Нажмите на название чата вверху</li>
+            <li>Выберите пункт «Добавить участников»</li>
+            <li>Введите в поиске никнейм <a href="https://t.me/funtys_moderator_bot" target="_blank">@funtys_moderator_bot</a></li>
+            <li>Выдайте боту права администратора для работы модерации</li>
+        </ol>
+    </div>
+
+    <div class="footer">
+        <div class="footer-line">
+            Канал: &nbsp;<a href="https://t.me/fulias_team" target="_blank">@fulias_team</a>
+        </div>
+        <div class="footer-line">
+            Тех. поддержка: &nbsp;<a href="https://t.me/funtys_moderator_bot?start=support" target="_blank">/support</a>
+        </div>
+        <div class="footer-line">
+            Версия бота: &nbsp;<a href="https://t.me/funtys_moderator_bot" target="_blank" style="font-weight: 700;">@funtys_moderator_bot</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
