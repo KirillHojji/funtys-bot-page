@@ -46,6 +46,10 @@
 }
 
 @media (prefers-color-scheme: dark) {
+    body {
+        background: #000000;
+    }
+
     :root {
         --bg-page: #09090b;
         --bg-card: rgba(24, 24, 27, 0.72);
