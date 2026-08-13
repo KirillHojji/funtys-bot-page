@@ -7,7 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Команды бота Funtys</title>
     <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="stylesheet" href="/style.css?v=1">
+    <link rel="stylesheet" href="/style.css?v=2">
+    <script src="/theme.js"></script>
     <style>
         .markdown-body {
             max-width: 960px;
@@ -27,6 +28,22 @@
             <a class="header-link" href="/">Главная</a>
             <a class="header-link active" href="/commands">Команды</a>
         </nav>
+        <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему" type="button">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="4"></line>
+                <line x1="12" y1="20" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="4" y2="12"></line>
+                <line x1="20" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+                <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+            </svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
         <a class="btn-account" href="/dashboard">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -242,6 +259,7 @@
         <li><code>поцеловать [цель]</code> — Поцеловать цель</li>
         <li><code>погладить [цель]</code> — Погладить по голове</li>
         <li><code>помурчать [цель]</code> — Приятно помурчать рядом с пользователем <span class="new-badge">NEW</span></li>
+        <li><code>мурлыкать [цель]</code> / <code>замурлыкать [цель]</code> / <code>мур [цель]</code> / <code>мурчать [цель]</code> / <code>замурчать [цель]</code> / <code>промурлыкать [цель]</code> — Синонимы команды «помурчать» <span class="new-badge">NEW</span></li>
         <li><code>взять за руку [цель]</code> — Взять за руку</li>
         <li><code>пожать руку [цель]</code> — Пожать руку при встрече</li>
         <li><code>извиниться [цель]</code> — Принести свои извинения</li>
@@ -380,6 +398,10 @@
         <li><code>Сват</code> — Успешно сосватать и поженить 10 пар в чате</li>
         <li><code>Бессмертный</code> — Одержать 5 чистых побед в дуэлях подряд</li>
         <li><code>Коллекционер</code> — Собрать полный гараж автомобилей</li>
+        <li><code>Разговорчивый</code> — Написать 1 000 сообщений во всех группах <span class="new-badge">NEW</span></li>
+        <li><code>Заядлый болтун</code> — Написать 5 000 сообщений во всех группах <span class="new-badge">NEW</span></li>
+        <li><code>Король актива</code> — Написать 10 000 сообщений во всех группах <span class="new-badge">NEW</span></li>
+        <li><code>Живая легенда</code> — Написать 25 000 сообщений во всех группах <span class="new-badge">NEW</span></li>
     </ul>
     
     <h2>Inline-режим</h2>

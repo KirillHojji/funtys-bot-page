@@ -5,6 +5,7 @@
 }
 
 :root {
+    color-scheme: light dark;
     --bg-page: #f0f2f5;
     --bg-card: rgba(255, 255, 255, 0.72);
     --bg-card-solid: #ffffff;
@@ -45,13 +46,12 @@
     --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-    body {
-        background: #000000;
-    }
+[data-theme="dark"] body {
+    background: #000000;
+}
 
-    :root {
-        --bg-page: #09090b;
+[data-theme="dark"] {
+    --bg-page: #09090b;
         --bg-card: rgba(24, 24, 27, 0.72);
         --bg-card-solid: #18181b;
         --bg-elevated: rgba(30, 30, 35, 0.8);
@@ -80,7 +80,6 @@
         --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
         --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.4);
         --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.5);
-    }
 }
 
 body {
@@ -125,9 +124,7 @@ body {
     overflow-x: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-    .site-header { background: rgba(9, 9, 11, 0.7); }
-}
+[data-theme="dark"] .site-header { background: rgba(9, 9, 11, 0.7); }
 
 .header-inner {
     max-width: 1000px;
@@ -172,9 +169,7 @@ body {
     border-radius: var(--radius-sm);
 }
 
-@media (prefers-color-scheme: dark) {
-    .header-nav { background: rgba(255, 255, 255, 0.05); }
-}
+[data-theme="dark"] .header-nav { background: rgba(255, 255, 255, 0.05); }
 
 .header-link {
     padding: 6px 14px;
@@ -191,9 +186,7 @@ body {
     background: rgba(255, 255, 255, 0.6);
 }
 
-@media (prefers-color-scheme: dark) {
-    .header-link:hover { background: rgba(255, 255, 255, 0.06); }
-}
+[data-theme="dark"] .header-link:hover { background: rgba(255, 255, 255, 0.06); }
 
 .header-link.active {
     color: var(--text-title);
@@ -201,8 +194,32 @@ body {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-    .header-link.active { background: rgba(255, 255, 255, 0.1); color: #fff; }
+[data-theme="dark"] .header-link.active { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 0.5px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-title);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: var(--shadow-xs);
+}
+
+.theme-toggle svg {
+    width: 17px;
+    height: 17px;
 }
 
 .btn-account {
