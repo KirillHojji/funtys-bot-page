@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changelog — Funtys</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="/style.css?v=2">
+    <script src="/theme.js"></script>
+    <style>
+        .changelog {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 36px 20px 60px;
+        }
+        .changelog h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 8px;
+        }
+        .changelog-subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+        .changelog-entry {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 40px;
+        }
+        .changelog-entry::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        .changelog-entry:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            bottom: -28px;
+            width: 2px;
+            background: var(--border-color);
+        }
+        .changelog-date {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+        .changelog-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-title);
+            margin-bottom: 10px;
+        }
+        .changelog-body {
+            color: var(--text-main);
+            font-size: 14.5px;
+            line-height: 1.65;
+        }
+        .changelog-body ul {
+            list-style: none;
+            padding: 0;
+        }
+        .changelog-body li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 6px;
+        }
+        .changelog-body li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--border-strong);
+        }
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .tag-new {
+            background: var(--success-soft);
+            color: var(--success);
+        }
+        .tag-fix {
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
+        .tag-improve {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        @media (max-width: 600px) {
+            .changelog { padding: 24px 16px 40px; }
+            .changelog h1 { font-size: 22px; }
+            .changelog-title { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="header-logo" href="/">
+            <img class="header-logo-img" src="/favicon.png" alt="Funtys">
+            <span>Funtys</span>
+        </a>
+        <nav class="header-nav">
+            <a class="header-link" href="/">Главная</a>
+            <a class="header-link" href="/commands">Команды</a>
+            <a class="header-link active" href="/changelog">Обновления</a>
+        </nav>
+        <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему" type="button">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="4"></line>
+                <line x1="12" y1="20" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="4" y2="12"></line>
+                <line x1="20" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+                <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+            </svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+        <a class="btn-account" href="/dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Аккаунт
+        </a>
+    </div>
+</header>
+
+<div class="changelog">
+    <h1>Changelog</h1>
+    <p class="changelog-subtitle">Все обновления бота Funtys</p>
+
+    <div class="changelog-entry">
+        <div class="changelog-date">28 августа 2026</div>
+        <div class="changelog-title">Оптимизация качества оценок</div>
+        <div class="changelog-body">
+            <ul>
+                <li>Сбалансирована шкала оценки качества сообщений — теперь обычные сообщения получают 5-6 баллов, а не 7-10 как раньше</li>
+                <li>Порог кармы изменён: +1 за高质量 (7+), -1 за спам/оскорбления (3 и ниже)</li>
+                <li>Промты ИИ переписаны с чёткой шкалой вместо размытых инструкций «будь лоялен»</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="changelog-entry">
+        <div class="changelog-date">28 августа 2026</div>
+        <div class="changelog-title">Рейт-лимит и защита от спама</div>
+        <div class="changelog-body">
+            <ul>
+                <li>Добавлена защита от «старых» сообщений — бот игнорирует запросы, которым больше 10 минут <span class="tag tag-new">Новое</span></li>
+                <li>Рейт-лимит для групп: при слишком частых командах бот удаляет второе сообщение и игнорирует его <span class="tag tag-new">Новое</span></li>
+                <li>Рейт-лимит работает только для команд нашего бота — обычный текст и команды других ботов не затрагиваются</li>
+                <li>Медиа-файлы (фото, стикеры, документы) не попадают под рейтинг-лимит, если не отправлены в ответ боту</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="changelog-entry">
+        <div class="changelog-date">22 августа 2026</div>
+        <div class="changelog-title">Мелкие исправления</div>
+        <div class="changelog-body">
+            <ul>
+                <li>Исправлены команды бота после рефакторинга</li>
+                <li>Улучшена стабильность работы</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="changelog-entry">
+        <div class="changelog-date">15 августа 2026</div>
+        <div class="changelog-title">Игры иconomy</div>
+        <div class="changelog-body">
+            <ul>
+                <li>Валюта переименована из «монет» в «фантики»</li>
+                <li>Первая машина теперь бесплатная</li>
+                <li>Казино: шанс выигрыша 43%, рулетка честнее (×1.4 вместо ×1.2)</li>
+                <li>Дейли-награда увеличена до 1012 фантиков</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="changelog-entry">
+        <div class="changelog-date">10 августа 2026</div>
+        <div class="changelog-title">Права администраторов</div>
+        <div class="changelog-body">
+            <ul>
+                <li>Права админов групп теперь определяются по реальным правам Telegram (удаление сообщений, мут, бан и т.д.) <span class="tag tag-new">Новое</span></li>
+                <li>Новые команды: /gadmin, /grmadmin для управления админами групп</li>
+                <li>Система достижений и активности</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="changelog-entry">
+        <div class="changelog-date">1 августа 2026</div>
+        <div class="changelog-title">Мурчание и RP-команды</div>
+        <div class="changelog-body">
+            <ul>
+                <li>РП-команда «Помурчать» с алиасами (мурлыкать, замурлыкать и т.д.)</li>
+                <li>Бот теперь пишет кто кому помурчал, как в группе, так и при принятии инлайн-РП</li>
+                <li>Честные ошибки погоды/времени без квоты ИИ</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="changelog-entry">
+        <div class="changelog-date">25 июля 2026</div>
+        <div class="changelog-title">Форматирование и AI</div>
+        <div class="changelog-body">
+            <ul>
+                <li>Улучшено rich-форматирование сообщений</li>
+                <li>Конвертация markdown-таблиц в HTML</li>
+                <li>Улучшены промты для ИИ-модерации</li>
+                <li>Fast-режим для быстрых ответов</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
